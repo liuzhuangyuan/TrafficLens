@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrafficLens</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="title">TrafficLens</div>
+        <div class="sub">浏览器摄像头车牌识别</div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="row">
+            <label class="label">
+              摄像头
+              <select id="deviceSelect"></select>
+            </label>
+            <button id="btnRefreshDevices">刷新设备</button>
+          </div>
+          <div class="row">
+            <button id="btnStart">打开摄像头</button>
+            <button id="btnStop" disabled>关闭摄像头</button>
+            <button id="btnSnap" disabled>识别一次</button>
+          </div>
+          <div class="row">
+            <button id="btnAuto" disabled>开始自动识别</button>
+            <label class="label">
+              间隔(ms)
+              <input id="intervalMs" type="number" value="800" min="200" step="100" />
+            </label>
+          </div>
+          <div class="videoWrap">
+            <video id="video" autoplay playsinline muted></video>
+          </div>
+          <canvas id="canvas" class="hidden"></canvas>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <div class="k">图片</div>
+            <input id="imageFile" type="file" accept="image/*" />
+            <button id="btnRecognizeImage">识别图片</button>
+          </div>
+          <div class="row">
+            <div class="k">视频</div>
+            <input id="videoFile" type="file" accept="video/*" />
+            <button id="btnRecognizeVideo">识别视频</button>
+          </div>
+          <div class="row">
+            <label class="label">
+              抽帧(每N帧)
+              <input id="videoEveryN" type="number" value="5" min="1" step="1" />
+            </label>
+            <label class="label">
+              最长秒数(0=不限)
+              <input id="videoMaxSeconds" type="number" value="0" min="0" step="1" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <div class="k">状态</div>
+            <div id="status" class="v">未启动</div>
+          </div>
+          <div class="row">
+            <div class="k">耗时</div>
+            <div id="latency" class="v">-</div>
+          </div>
+          <div class="row">
+            <div class="k">结果</div>
+          </div>
+          <pre id="result" class="pre">-</pre>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
